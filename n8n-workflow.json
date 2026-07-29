@@ -1,0 +1,97 @@
+{
+  "name": "커스텀 추가 주문 신청 (하나유니폼)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 셋업 순서\n1. 이 워크플로를 임포트한다.\n2. \"주문 이메일 발송\" 노드를 열고 SMTP 자격증명을 새로 만든다.\n   - 네이버 메일(unitory-biz@naver.com)로 보낼 경우:\n     Host: smtp.naver.com / Port: 465 / SSL 사용\n     User: unitory-biz@naver.com / Password: 네이버 메일 앱 비밀번호(2단계 인증 시) 또는 메일 비밀번호\n3. \"Webhook\" 노드를 열고 우측 상단 Production URL을 복사한다.\n4. web/custom-order/index.html 상단의 WEBHOOK_URL 상수에 붙여넣는다.\n5. 워크플로를 Active로 전환한다.\n6. 실제 파일 첨부 시 바이너리 필드명이 다르게 들어오면(n8n 버전에 따라 files, files_0 등) \"주문 이메일 발송\" 노드의 첨부파일 속성명을 실제 값으로 맞춘다. (테스트 웹훅으로 한 번 제출해보고 Executions 로그에서 binary 키 이름을 확인)\n7. (선택) 파일을 서버에도 저장하고 싶다면 \"Read/Write Files from Disk\" 노드를 추가해 이메일 발송 노드 앞뒤로 연결한다. 컨테이너에 마운트된 쓰기 가능 경로를 확인한 뒤 사용할 것.",
+        "height": 460,
+        "width": 420
+      },
+      "id": "sticky-1",
+      "name": "셋업 안내",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-300, 0]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "custom-order",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [-40, 120],
+      "webhookId": "custom-order-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "const b = $json.body || {};\nlet items = [];\ntry { items = JSON.parse(b.items_json || '[]'); } catch (e) { items = []; }\n\nconst lines = items.map((it, i) =>\n  `${i + 1}. [${it.product || '상품 미지정'}] ${it.group}/${it.code} ${it.desc}` +\n  (it.position ? ` - 위치: ${it.position}` : '') +\n  ` - 수량: ${it.qty} - 단가: ${Number(it.unitPrice).toLocaleString('ko-KR')}원` +\n  ` - 소계: ${Number(it.subtotal).toLocaleString('ko-KR')}원`\n).join('\\n');\n\nconst summary =\n`[커스텀 추가 주문 신청]\n\n- 업체명/성함: ${b.company || ''}\n- 연락처: ${b.phone || ''}\n- 이메일: ${b.email || ''}\n- 접수 시각: ${b.submittedAt || ''}\n\n[커스텀 항목]\n${lines || '(없음)'}\n\n합계(예상): ${Number(b.total || 0).toLocaleString('ko-KR')}원 (VAT 별도)\n\n[특이사항]\n${b.note || '(없음)'}\n`;\n\nreturn [{\n  json: {\n    company: b.company || '',\n    phone: b.phone || '',\n    email: b.email || '',\n    summary\n  },\n  binary: $binary\n}];\n"
+      },
+      "id": "code-1",
+      "name": "내용 정리",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [200, 120]
+    },
+    {
+      "parameters": {
+        "fromEmail": "unitory-biz@naver.com",
+        "toEmail": "unitory-biz@naver.com",
+        "subject": "={{ '[커스텀주문문의] ' + $json.company }}",
+        "text": "={{ $json.summary }}",
+        "options": {
+          "replyTo": "={{ $json.email }}",
+          "attachmentsUi": {}
+        },
+        "attachmentsPropertyName": "files"
+      },
+      "id": "email-1",
+      "name": "주문 이메일 발송",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [440, 120],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "unitory SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"ok\": true } }}",
+        "options": {}
+      },
+      "id": "respond-1",
+      "name": "응답",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [680, 120]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [ { "node": "내용 정리", "type": "main", "index": 0 } ]
+      ]
+    },
+    "내용 정리": {
+      "main": [
+        [ { "node": "주문 이메일 발송", "type": "main", "index": 0 } ]
+      ]
+    },
+    "주문 이메일 발송": {
+      "main": [
+        [ { "node": "응답", "type": "main", "index": 0 } ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "pinData": {}
+}
