@@ -183,6 +183,77 @@
     box-shadow: 0 1px 4px rgba(108, 92, 231, 0.08);
   }
 
+  .custom-example-guide {
+    margin: 0 0 20px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfbf9;
+  }
+
+  .custom-example-guide .guide-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  .custom-example-guide .guide-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  .custom-example-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .custom-example-card {
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .custom-example-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .custom-example-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .custom-example-card .example-copy {
+    padding: 9px 8px 10px;
+  }
+
+  .custom-example-card strong {
+    display: block;
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  .custom-example-card span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 560px) {
+    .custom-example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   .item-row .item-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -546,7 +617,7 @@
 <header>
   <div class="brand">HANA UNIFORM · UNITORY</div>
   <h1>커스텀 계산기</h1>
-  <p>자수 · 인쇄(DTF) · 실크스크린 커스텀 견적을 미리 확인하고 신청하세요</p>
+  <p>자수 · 와펜 · DTF · 특수 인쇄 커스텀 견적을 미리 확인하고 신청하세요</p>
 </header>
 
 <div class="wrap">
@@ -554,7 +625,7 @@
   <div class="notice">
     아래 항목을 입력해 주시면 담당자가 확인 후 <strong>정확한 최종 견적서</strong>를 이메일로 안내드립니다.
     본 페이지에서 계산되는 금액은 <strong>예상 참고 금액</strong>이며, 로고/글자 형태나 작업 난이도에 따라 실제 견적은 달라질 수 있습니다.
-    <strong>명시되지 않은 추가 커스텀 방식은 문의 부탁드리겠습니다.</strong>
+    <strong>표시된 선택 항목 외의 별도 커스텀 방식을 원하시는 경우 문의해 주세요.</strong>
   </div>
 
   <form id="orderForm">
@@ -589,6 +660,29 @@
       <h2><span class="num">2</span> 커스텀 항목 &amp; 예상 단가</h2>
       <div class="desc">
         상품 → 방식 → 옵션 순서로 선택하면 예상 단가가 자동 계산됩니다. 여러 개를 추가할 수 있습니다.
+      </div>
+
+      <div class="custom-example-guide" aria-label="커스텀 방식별 작업 예시">
+        <div class="guide-title">커스텀 방식별 작업 예시</div>
+        <div class="guide-desc">세부 옵션을 선택하면 해당 방식의 예시가 강조됩니다. 실제 결과는 원단, 색상, 크기와 디자인 난이도에 따라 달라질 수 있습니다.</div>
+        <div class="custom-example-grid">
+          <div class="custom-example-card" data-example="embroidery">
+            <img src="assets/custom-examples/embroidery.jpg" alt="원단에 실로 직접 새긴 자수 작업 예시" loading="lazy">
+            <div class="example-copy"><strong>자수</strong><span>실로 직접 새겨 입체감 있게 표현</span></div>
+          </div>
+          <div class="custom-example-card" data-example="patch">
+            <img src="assets/custom-examples/patch.jpg" alt="자수 와펜 작업 예시" loading="lazy">
+            <div class="example-copy"><strong>와펜</strong><span>별도 제작한 패치를 의류에 부착</span></div>
+          </div>
+          <div class="custom-example-card" data-example="dtf">
+            <img src="assets/custom-examples/dtf.jpg" alt="여러 색상을 표현한 DTF 인쇄 예시" loading="lazy">
+            <div class="example-copy"><strong>DTF</strong><span>컬러와 세밀한 디자인 표현에 적합</span></div>
+          </div>
+          <div class="custom-example-card" data-example="special-print">
+            <img src="assets/custom-examples/special-print.jpg" alt="금색 특수 인쇄 작업 예시" loading="lazy">
+            <div class="example-copy"><strong>특수 인쇄</strong><span>반사·야광·금색 등은 별도 상담</span></div>
+          </div>
+        </div>
       </div>
 
       <div id="itemsContainer" style="display: none;"></div>
@@ -637,7 +731,7 @@
         <strong>아래 내용을 반드시 확인해 주세요.</strong>
         <ul>
           <li>본 페이지의 견적은 예상 참고 금액이며, 실제 작업 확정 전 담당자가 최종 견적서를 다시 안내드립니다.</li>
-          <li>커스텀(자수/인쇄/실크 등) 작업이 진행된 이후에는 제품 특성상 <strong>교환/환불이 불가</strong>합니다.</li>
+          <li>커스텀(자수/와펜/인쇄 등) 작업이 진행된 이후에는 제품 특성상 <strong>교환/환불이 불가</strong>합니다.</li>
           <li>첨부하신 로고/디자인 파일의 저작권 및 사용 권한은 신청자에게 있음을 확인합니다.</li>
           <li>작업 수량 및 난이도에 따라 제작 기간이 변동될 수 있습니다.</li>
         </ul>
@@ -703,24 +797,37 @@ const PRICE_OPTIONS = [
   { group: "자수", code: "A-9", desc: "일반자수 준중형(앞치마/A4 1/4이내)", price: 5000 },
   { group: "자수", code: "A-10", desc: "일반자수 준중형(상담요망/A4 1/4이내)(복잡)", price: 8000 },
   { group: "자수", code: "A-11", desc: "일반자수 중형", price: 15000 },
-  { group: "자수", code: "B-1", desc: "자수 와펜 소형", price: 9000 },
-  { group: "자수", code: "B-2", desc: "자수 와펜 소형(복잡)", price: 11000 },
-  { group: "자수", code: "B-3", desc: "자수 와펜 중형", price: 22000 },
-  { group: "자수", code: "B-4", desc: "자수 와펜 중형(복잡)", price: 28000 },
-  { group: "자수", code: "B-5", desc: "프린팅 와펜 소형", price: 20000 },
-  { group: "자수", code: "B-6", desc: "프린팅 와펜 중형", price: 40000 },
-  { group: "인쇄", code: "C-1", desc: "DTF 소형", price: 2500 },
-  { group: "인쇄", code: "C-2", desc: "DTF 중형", price: 5000 },
-  { group: "인쇄", code: "C-3", desc: "DTF 대형", price: 7500 },
-  { group: "인쇄", code: "C-4", desc: "특수 작업소형(반사, 야광 등 1컬러)", price: 3000 },
-  { group: "인쇄", code: "C-5", desc: "특수 작업 중형(반사, 야광 등 1컬러)", price: 6000 },
-  { group: "인쇄", code: "C-6", desc: "특수 작업 대형(반사, 야광 등 1컬러)", price: 9000 },
+  { group: "와펜", code: "B-1", desc: "자수 와펜 소형", price: 9000 },
+  { group: "와펜", code: "B-2", desc: "자수 와펜 소형(복잡)", price: 11000 },
+  { group: "와펜", code: "B-3", desc: "자수 와펜 중형", price: 22000 },
+  { group: "와펜", code: "B-4", desc: "자수 와펜 중형(복잡)", price: 28000 },
+  { group: "와펜", code: "B-5", desc: "프린팅 와펜 소형", price: 20000 },
+  { group: "와펜", code: "B-6", desc: "프린팅 와펜 중형", price: 40000 },
+  { group: "DTF", code: "C-1", desc: "DTF 소형", price: 2500 },
+  { group: "DTF", code: "C-2", desc: "DTF 중형", price: 5000 },
+  { group: "DTF", code: "C-3", desc: "DTF 대형", price: 7500 },
+  { group: "특수 인쇄", code: "C-4", desc: "특수 작업소형(반사, 야광 등 1컬러)", price: 3000 },
+  { group: "특수 인쇄", code: "C-5", desc: "특수 작업 중형(반사, 야광 등 1컬러)", price: 6000 },
+  { group: "특수 인쇄", code: "C-6", desc: "특수 작업 대형(반사, 야광 등 1컬러)", price: 9000 },
 ];
 
 const won = n => n.toLocaleString('ko-KR');
 let itemSeq = 0;
 const customItems = document.getElementById('customItems');
 const productMap = new Map();
+const exampleCards = [...document.querySelectorAll('.custom-example-card')];
+
+function highlightExample(optionCode = '') {
+  let exampleType = '';
+  if (optionCode.startsWith('A-')) exampleType = 'embroidery';
+  if (optionCode.startsWith('B-')) exampleType = 'patch';
+  if (/^C-[1-3]$/.test(optionCode)) exampleType = 'dtf';
+  if (/^C-[4-6]$/.test(optionCode)) exampleType = 'special-print';
+
+  exampleCards.forEach(card => {
+    card.classList.toggle('active', card.dataset.example === exampleType);
+  });
+}
 
 PRODUCT_MAP.forEach(p => {
   const key = `${p.major}|${p.minor}`;
@@ -849,6 +956,7 @@ function addCustomItem() {
       subtotalDisplay.textContent = '0원';
       priceHint.textContent = '옵션을 선택해 주세요.';
       itemDiv.dataset.subtotal = 0;
+      highlightExample();
       updateTotal();
       return;
     }
@@ -860,6 +968,7 @@ function addCustomItem() {
     subtotalDisplay.textContent = won(sub) + '원';
     priceHint.textContent = `단가 ${won(opt.price)}원 × ${qty}개`;
     itemDiv.dataset.subtotal = sub;
+    highlightExample(optionCode);
     updateTotal();
   }
 
